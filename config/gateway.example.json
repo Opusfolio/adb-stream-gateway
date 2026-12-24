@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "adb": {"binary": "/usr/bin/adb", "server_socket": "inherit", "forward_host": "127.0.0.1", "command_timeout_sec": 8},
+  "scrcpy": {"server_path": "/opt/adb-stream-gateway/lib/scrcpy-server", "version": "3.3.3", "remote_directory": "/data/local/tmp", "video_codec": "h264", "audio": false, "control": false},
+  "runtime": {"runtime_root": "/run/adb-stream-gateway", "cache_root": "/dev/shm/adb-stream-gateway", "max_active_devices": 8, "max_cache_bytes": 268435456},
+  "client": {"cold_wait_ms": 250, "poll_interval_ms": 10, "heartbeat_timeout_ms": 3000},
+  "defaults": {
+    "max_fps": 15, "video_bit_rate": 12000000, "max_size": 0,
+    "keyframe_interval_sec": 2, "video_encoder": null,
+    "idle_timeout_sec": 90, "startup_timeout_sec": 15,
+    "reconnect_initial_ms": 500, "reconnect_max_ms": 10000,
+    "policy": {"enabled": false, "type": "disabled"}
+  },
+  "routing": {"mode": "allowlist"},
+  "devices": [
+    {"name": "cloud", "serial": "<CLOUD_SERIAL>", "enabled": true, "video_bit_rate": 16000000},
+    {"name": "local", "serial": "<LOCAL_SERIAL>", "enabled": false, "max_fps": 20, "idle_timeout_sec": 120}
+  ]
+}

@@ -1,0 +1,50 @@
+# Managed by adb-stream-gateway installer
+[Unit]
+Description=ADB Stream Gateway
+After=systemd-tmpfiles-setup.service network.target
+RequiresMountsFor=/dev/shm /opt/adb-stream-gateway
+
+[Service]
+Type=exec
+User=adb-stream
+Group=adb-stream-read
+SupplementaryGroups=adb-stream-admin
+WorkingDirectory=/opt/adb-stream-gateway
+ExecStart=/opt/adb-stream-gateway/venv/bin/python -B -m asg
+Environment=PYTHONUNBUFFERED=1 HOME=/var/lib/adb-stream-gateway
+IPAddressDeny=any
+IPAddressAllow=localhost
+StateDirectory=adb-stream-gateway
+StateDirectoryMode=0700
+RuntimeDirectory=adb-stream-gateway
+RuntimeDirectoryMode=0750
+RuntimeDirectoryPreserve=restart
+UMask=0027
+KillMode=mixed
+TimeoutStopSec=30s
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ReadWritePaths=/dev/shm/adb-stream-gateway
+ProtectHome=yes
+PrivateTmp=yes
+DevicePolicy=closed
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
